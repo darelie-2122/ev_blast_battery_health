@@ -55,4 +55,7 @@ if st.button("Predict Battery Health"):
 
     prediction = model.predict(df)
 
-    st.success(f"Predicted Battery Health: {prediction[0]}")
+    # Convert encoded prediction back to original label
+    result = encoder["Battery_Health"].inverse_transform(prediction)
+
+    st.success(f"Predicted Battery Health: {result[0]}")
